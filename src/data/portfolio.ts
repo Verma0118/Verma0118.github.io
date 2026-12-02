@@ -130,6 +130,81 @@ export const cadProjects = [
   },
 ];
 
+// Supporting models from the Haylon interceptor, shown as a sub-card under the
+// main carousel. Source: NOBE-Haylon-FirstSem STL and GLB files, Dec 2026.
+// The five concepts are the design-competition entries; they are numbered, not
+// attributed, because the folder holds five styles and the paper names four.
+export const haylonArchive = {
+  organization: "Haylon Technologies Interceptor",
+  dateRange: "Concepts, components and test hardware",
+  slides: [
+    {
+      group: "Design competition",
+      label: "Concept 1",
+      title: "Design Competition, Concept 1",
+      description: "One of the airframes from the team design competition. Every entry was a full Fusion assembly with real motors, ESC stack, battery, receiver and camera, scored on aerodynamics, modularity, printability and cable management.",
+      tags: ["Autodesk Fusion", "Design Competition"],
+      glbFileUrl: "/glb/haylon-concept-1.glb",
+    },
+    {
+      group: "Design competition",
+      label: "Concept 2",
+      title: "Design Competition, Concept 2",
+      description: "A second competition entry. Each design had to pass interference checks, balance its center of mass, and show serviceable cable routing before the team review.",
+      tags: ["Autodesk Fusion", "Design Competition"],
+      glbFileUrl: "/glb/haylon-concept-2.glb",
+    },
+    {
+      group: "Design competition",
+      label: "Concept 3",
+      title: "Design Competition, Concept 3",
+      description: "A third competition entry, built to the same rules: real sourced components, proper joints with only the frame grounded, and a scored review by the full team.",
+      tags: ["Autodesk Fusion", "Design Competition"],
+      glbFileUrl: "/glb/haylon-concept-3.glb",
+    },
+    {
+      group: "Design competition",
+      label: "Concept 4",
+      title: "Design Competition, Concept 4",
+      description: "A fourth competition entry. The final airframe took the winning fuselage and merged in the strongest features of the other designs, including the electronics standoff stack.",
+      tags: ["Autodesk Fusion", "Design Competition"],
+      glbFileUrl: "/glb/haylon-concept-4.glb",
+    },
+    {
+      group: "Design competition",
+      label: "Concept 5",
+      title: "Design Competition, Concept 5",
+      description: "A fifth competition entry, reviewed on the same shared rubric as the others before the team locked the final design.",
+      tags: ["Autodesk Fusion", "Design Competition"],
+      glbFileUrl: "/glb/haylon-concept-5.glb",
+    },
+    {
+      group: "Components and test hardware",
+      label: "Nose cap and mount",
+      title: "Nose Cap and Electronics Mount",
+      description: "The removable nose cap with the avionics frame attached. It mates to the fuselage through two M3 heat-set inserts, and the whole stack slides out as one unit for wiring and repairs.",
+      tags: ["Autodesk Fusion", "M3 Heat-Set Inserts", "Modular Design"],
+      glbFileUrl: "/glb/haylon-nosecone-mount.glb",
+    },
+    {
+      group: "Components and test hardware",
+      label: "ELRS enclosure",
+      title: "ELRS Receiver Enclosure",
+      description: "A low-profile case for the ExpressLRS radio receiver, with the antenna lead run out to its dipole so it clears the airframe.",
+      tags: ["Autodesk Fusion", "ExpressLRS", "3D Printing"],
+      glbFileUrl: "/glb/haylon-elrs-enclosure.glb",
+    },
+    {
+      group: "Components and test hardware",
+      label: "Motor test stand",
+      title: "Motor Static Test Stand",
+      description: "A 140 mm square base with two ring clamps that hold the final airframe still, so the motors can be run up on the bench before tethered and free-flight hover tests.",
+      tags: ["Autodesk Fusion", "Test Fixture", "3D Printing"],
+      glbFileUrl: "/glb/haylon-motor-test-stand.glb",
+    },
+  ],
+};
+
 // Software projects. githubUrl null means no link is shown
 export const softwareProjects = [
   {

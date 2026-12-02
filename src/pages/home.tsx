@@ -1,4 +1,4 @@
-import { personalInfo, cadProjects, softwareProjects, simulationProjects } from "@/data/portfolio";
+import { personalInfo, cadProjects, softwareProjects, simulationProjects, haylonArchive } from "@/data/portfolio";
 import { PublicLayout } from "@/components/layout/public-layout";
 import { ModelViewerWrapper } from "@/components/ui/model-viewer-wrapper";
 import { ScrollFade } from "@/components/ui/scroll-fade";
@@ -315,7 +315,7 @@ export default function Home() {
 
           {/* The interceptor: the page's one bright moment. */}
           {"slides" in FEATURED[0] && (
-            <ScrollFade className="mb-28 md:mb-36">
+            <ScrollFade className="mb-14 md:mb-16">
               <ProjectCarousel
                 organization={FEATURED[0].organization}
                 dateRange={FEATURED[0].dateRange}
@@ -325,6 +325,19 @@ export default function Home() {
               />
             </ScrollFade>
           )}
+
+          {/* Sub-card: the rest of the interceptor's models, indented under it. */}
+          <ScrollFade className="mb-28 md:mb-36 lg:pl-[8.333%]">
+            <div className="border-t border-rule pt-8">
+              <ProjectCarousel
+                organization={haylonArchive.organization}
+                dateRange={haylonArchive.dateRange}
+                slides={haylonArchive.slides}
+                ariaLabel="More models from the Haylon interceptor"
+                compact
+              />
+            </div>
+          </ScrollFade>
 
           {/* Canary drone: mirrored, text first. Every model sits on graphite. */}
           <ScrollFade>
