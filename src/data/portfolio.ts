@@ -95,7 +95,7 @@ export const cadProjects = [
     location: "UIUC",
     description: "Haylon builds hybrid battery systems for defense and electric aerospace, and partnered with NOBE on a small interceptor drone. As project manager of six developers, I set the 12-week roadmap, wrote every deliverable and rubric, and reviewed all CAD and code. V2 reworks the winglet adapter, encloses the winglet on all four sides, and fillets every sharp corner.",
     tags: ["Autodesk Fusion", "3D Printing", "UAV", "Project Management", "NOBE"],
-    glbFileUrl: "/glb/interceptor-winglet-v2.glb",
+    glbFileUrl: "/glb/interceptor-final-mount.glb",
     link: { href: "/haylon-fea", label: "Build log and stress analysis" },
     slides: [
       {
@@ -103,7 +103,7 @@ export const cadProjects = [
         title: "Haylon Technologies Interceptor Drone, V2",
         description: "Haylon builds hybrid battery systems for defense and electric aerospace, and partnered with NOBE on a small interceptor drone. As project manager of six developers, I set the 12-week roadmap, wrote every deliverable and rubric, and reviewed all CAD and code. V2 reworks the winglet adapter, encloses the winglet on all four sides, and fillets every sharp corner.",
         tags: ["Autodesk Fusion", "MATLAB", "3D Printing", "UAV", "Project Management"],
-        glbFileUrl: "/glb/interceptor-winglet-v2.glb",
+        glbFileUrl: "/glb/interceptor-final-mount.glb",
       },
       {
         label: "Interceptor V1",
