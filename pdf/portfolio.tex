@@ -131,10 +131,9 @@ reviewed all CAD and code.
         studies against a required safety factor of 2.0, catching the camera
         mount at a safety factor of 0.995 under a \SI{35}{m/s} side impact and
         specifying reinforcement before powered flight.
-  \item Direct development of a Python vision pipeline (YOLO, ByteTrack) that
-        holds persistent tracks with EMA smoothing, ranges targets from a
-        calibrated pinhole model, and solves an intercept quadratic for the
-        lead point.
+  \item Direct development of a Python vision pipeline that locks onto a test
+        drone and reports live distance, bearing, and time to intercept, built
+        to steer the UAV through an ESP32 via Betaflight MSP Override.
 \end{itemize}
 
 
