@@ -37,7 +37,7 @@
 \pagestyle{fancy}
 \fancyhf{}
 \fancyhead[L]{\small\itshape Aarav Verma, Engineering Portfolio}
-\fancyhead[R]{\small\itshape November 2026}
+\fancyhead[R]{\small\itshape December 2026}
 \fancyfoot[C]{\small\thepage}
 \renewcommand{\headrulewidth}{0.4pt}
 
@@ -119,9 +119,14 @@ reviewed all CAD and code.
 \begin{itemize}
   \item Merged features from a four-way internal design competition into one
         airframe built on M3 heat-set inserts.
-  \item Ran two build sessions. The first print exposed three design failures
+  \item Ran three build sessions. The first print exposed three design failures
         and drove a V2 redesign (four-wall winglet adapter, new ESP32 bay); the
-        second produced a fully soldered airframe with all four motors seated.
+        second produced a fully soldered airframe; the third integrated the
+        receiver, brought the flight controller up in Betaflight, and traced a
+        stuttering motor to deformed stator windings. The drone now arms and
+        spins all four motors.
+  \item Presented progress to Haylon's founder at a midpoint review in October
+        and a final presentation on December 13, 2026.
   \item Wrote the FEA deliverable and reviewed all five MATLAB PDE Toolbox part
         studies against a required safety factor of 2.0, catching the camera
         mount at a safety factor of 0.995 under a \SI{35}{m/s} side impact and
@@ -152,7 +157,8 @@ reviewed all CAD and code.
 \end{table}
 
 The full working draft, \emph{NOBE X Haylon Technologies: UAV Interceptor
-Project Paper} (22 pages), covers the design competition, both build sessions,
+Project Paper} (31 pages), covers the design competition, three build sessions,
+both reviews with Haylon,
 the electronics architecture, and every FEA study in detail:
 \href{https://verma0118.github.io/papers/haylon-interceptor-paper.pdf}{verma0118.github.io/papers/haylon-interceptor-paper.pdf}.
 

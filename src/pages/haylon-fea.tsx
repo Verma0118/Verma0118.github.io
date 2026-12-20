@@ -3,7 +3,7 @@ import { useLocation } from "wouter";
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowLeft, CheckCircle2, AlertTriangle, Clock, ChevronDown } from "lucide-react";
 import { PublicLayout } from "@/components/layout/public-layout";
-import { haylonFea, haylonBuildEntries, type BuildEntryData, type FeaStatus } from "@/data/portfolio";
+import { haylonFea, haylonBuildEntries, haylonReviews, type BuildEntryData, type FeaStatus } from "@/data/portfolio";
 
 // The icon and label carry the meaning; colour only reinforces it. Flag takes
 // the semantic error red, the other two stay in ink.
@@ -26,6 +26,7 @@ function StatusBadge({ status, label }: { status: FeaStatus; label: string }) {
 const TABS = [
   { id: "build", label: "Build log" },
   { id: "analysis", label: "Structural analysis" },
+  { id: "reviews", label: "Reviews with Haylon" },
 ] as const;
 
 type TabId = (typeof TABS)[number]["id"];
@@ -33,7 +34,8 @@ type TabId = (typeof TABS)[number]["id"];
 type Reveal = (delay?: number) => Record<string, unknown>;
 
 function BuildEntry({ entry, reveal }: { entry: BuildEntryData; reveal: Reveal }) {
-  const problemCols = entry.problems.length === 2 ? "md:grid-cols-2" : "md:grid-cols-3";
+  const problems = entry.problems ?? [];
+  const problemCols = problems.length === 2 ? "md:grid-cols-2" : "md:grid-cols-3";
   return (
     <article
       id={entry.id}
@@ -51,7 +53,7 @@ function BuildEntry({ entry, reveal }: { entry: BuildEntryData; reveal: Reveal }
           {entry.title}
         </h2>
         <p className="text-[18px] leading-relaxed text-ink-2 max-w-[65ch] mb-10">{entry.intro}</p>
-        <ul className="grid grid-cols-1 md:grid-cols-3 gap-px" style={{ backgroundColor: "var(--color-rule)", border: "1px solid var(--color-rule)" }}>
+        <ul className={`grid grid-cols-1 ${entry.workCompleted.length === 2 ? "md:grid-cols-2" : "md:grid-cols-3"} gap-px`} style={{ backgroundColor: "var(--color-rule)", border: "1px solid var(--color-rule)" }}>
           {entry.workCompleted.map((item) => (
             <li key={item} className="p-6 text-[17px] leading-relaxed text-ink-2" style={{ backgroundColor: "var(--color-paper)" }}>
               {item}
@@ -61,7 +63,7 @@ function BuildEntry({ entry, reveal }: { entry: BuildEntryData; reveal: Reveal }
       </motion.div>
 
       {/* Photos, and the clip when the entry has one */}
-      <motion.section {...reveal()} aria-labelledby={`${entry.id}-photos-heading`} className="mb-24">
+      <motion.section {...reveal()} aria-labelledby={`${entry.id}-photos-heading`} className={problems.length || entry.changes ? "mb-24" : ""}>
         <h3
           id={`${entry.id}-photos-heading`}
           className="text-2xl md:text-3xl text-ink mb-8"
@@ -116,6 +118,7 @@ function BuildEntry({ entry, reveal }: { entry: BuildEntryData; reveal: Reveal }
       </motion.section>
 
       {/* Problems found */}
+      {problems.length > 0 && (
       <motion.section {...reveal()} aria-labelledby={`${entry.id}-problems-heading`} className={entry.changes ? "mb-24" : ""}>
         <h3
           id={`${entry.id}-problems-heading`}
@@ -124,7 +127,7 @@ function BuildEntry({ entry, reveal }: { entry: BuildEntryData; reveal: Reveal }
           What broke, and why
         </h3>
         <div className={`grid grid-cols-1 ${problemCols} gap-px`} style={{ backgroundColor: "var(--color-rule)", border: "1px solid var(--color-rule)" }}>
-          {entry.problems.map((p) => (
+          {problems.map((p) => (
             <article key={p.problem} className="p-6 md:p-8 flex flex-col" style={{ backgroundColor: "var(--color-paper)" }}>
               <h4 className="text-lg font-display text-ink mb-4">{p.problem}</h4>
               <p className="text-[17px] leading-relaxed text-ink-2 mb-6 flex-grow">{p.happened}</p>
@@ -136,6 +139,7 @@ function BuildEntry({ entry, reveal }: { entry: BuildEntryData; reveal: Reveal }
           ))}
         </div>
       </motion.section>
+      )}
 
       {/* Design changes */}
       {entry.changes && (
@@ -201,6 +205,15 @@ export default function HaylonFea() {
       setScrollTick((n) => n + 1);
       setTab("build");
       return;
+    }
+    // A review link lands on the reviews tab.
+    if (hash === "reviews" || haylonReviews.some((r) => r.id === hash)) {
+      setTab("reviews");
+      if (hash !== "reviews") {
+        pendingScroll.current = hash;
+        setScrollTick((n) => n + 1);
+        return;
+      }
     }
     const toAnalysis = hash === "analysis" || haylonFea.parts.some((p) => p.id === hash);
     if (toAnalysis) {
@@ -269,8 +282,8 @@ export default function HaylonFea() {
               carries the accent rule. */}
           <span aria-hidden="true" className="block w-16 h-px bg-haylon mb-8" />
           <p className="text-[19px] leading-relaxed text-ink-2 max-w-[60ch]">
-            Two halves of the same project: the build log from printing and assembling the airframe, and the structural
-            simulations that sized its parts.
+            The build log from printing, wiring and bringing up the airframe, the structural simulations that sized its
+            parts, and the two reviews where the team presented its progress to Haylon.
           </p>
         </motion.header>
 
@@ -457,6 +470,49 @@ export default function HaylonFea() {
               );
             })}
           </div>
+        </div>
+
+        {/* ── REVIEWS WITH HAYLON ── */}
+        <div role="tabpanel" id="panel-reviews" aria-labelledby="tab-reviews" tabIndex={0} hidden={tab !== "reviews"} className="focus-visible:outline-none">
+          {haylonReviews.map((r) => (
+            <article
+              key={r.id}
+              id={r.id}
+              aria-labelledby={`${r.id}-heading`}
+              className="mb-24 last:mb-0 pt-16 first:pt-0 border-t border-rule first:border-t-0 scroll-mt-24"
+            >
+              <motion.div {...reveal()} className="mb-12">
+                <p className="text-[17px] text-ink-2 mb-3">{r.date}</p>
+                <h2 id={`${r.id}-heading`} className="text-2xl md:text-3xl text-ink mb-5">
+                  {r.name}
+                </h2>
+                <p className="text-[18px] leading-relaxed text-ink-2 max-w-[65ch] mb-10">{r.summary}</p>
+                <ul className="grid grid-cols-1 md:grid-cols-3 gap-px" style={{ backgroundColor: "var(--color-rule)", border: "1px solid var(--color-rule)" }}>
+                  {r.points.map((pt) => (
+                    <li key={pt} className="p-6 text-[17px] leading-relaxed text-ink-2" style={{ backgroundColor: "var(--color-paper)" }}>
+                      {pt}
+                    </li>
+                  ))}
+                </ul>
+              </motion.div>
+              <motion.div {...reveal()} className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                {r.slides.map((sl) => (
+                  <figure key={sl.src}>
+                    <a
+                      href={sl.src}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="block border border-rule focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+                    >
+                      <img src={sl.src} alt={sl.alt} loading="lazy" width={1090} height={614} className="block w-full h-auto" />
+                      <span className="sr-only"> (opens full size in a new tab)</span>
+                    </a>
+                    <figcaption className="text-[15px] leading-relaxed text-ink-2 mt-2">{sl.caption}</figcaption>
+                  </figure>
+                ))}
+              </motion.div>
+            </article>
+          ))}
         </div>
       </div>
     </PublicLayout>

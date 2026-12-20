@@ -86,6 +86,9 @@ export type StoryBeat = {
 
 const feaCampaign = simulationProjects.find((p) => p.id === 4)!;
 const entryTwo = haylonBuildEntries.find((e) => e.id === "entry-2")!;
+// Counted, not restated, so the build beat cannot drift from the log.
+const buildPhotoCount = haylonBuildEntries.reduce((n, e) => n + e.photos.length, 0);
+const buildProblemCount = haylonBuildEntries.reduce((n, e) => n + (e.problems?.length ?? 0), 0);
 const interceptSim = softwareProjects.find((p) => p.id === 1)!;
 
 /** Image label in the campaign -> part id on the analysis page. */
@@ -160,14 +163,14 @@ export const storyBeats: StoryBeat[] = [
     id: "story-build",
     kind: "beat",
     railLabel: "Build",
-    heading: "The interceptor, wired and assembled",
-    body: "V2 came off the printer in November. One session took it from loose subassemblies to a wired airframe with every screw driven home.",
+    heading: "The interceptor, wired, armed and spinning",
+    body: "V2 came off the printer in November. By December it was wired, armed in Betaflight, and spinning all four motors after a stator repair.",
     metrics: [
-      { value: "4", label: "motors soldered to the ESC" },
-      { value: "2", label: "problems found and fixed" },
-      { value: "13", label: "build photos logged" },
+      { value: String(haylonBuildEntries.length), label: "build entries logged" },
+      { value: String(buildProblemCount), label: "problems found and fixed" },
+      { value: String(buildPhotoCount), label: "build photos logged" },
     ],
-    link: { href: "/haylon-fea#entry-2", label: "Read the build log", page: true },
+    link: { href: "/haylon-fea#entry-3", label: "Read the build log", page: true },
     evidence: { items: buildEvidence, cols: 4, height: "h-[22vh] min-h-[160px]", fit: "cover" },
   },
   {
@@ -189,7 +192,7 @@ export const storyBeats: StoryBeat[] = [
     kind: "paper",
     railLabel: "Paper",
     heading: "The interceptor, written up",
-    body: "A 22-page working draft covering the design competition, both build sessions, and all five FEA studies. The software track follows in the next revision.",
+    body: "A 31-page working draft covering the design competition, three build sessions, both reviews with Haylon, and all five FEA studies.",
   },
   {
     id: "story-handoff",
@@ -279,7 +282,7 @@ export const guidePoses: GuidePose[] = [
  */
 export const mountModelUrl = "/glb/electronics-mount.glb";
 export const mountModelAlt =
-  "The interceptor's electronics mount, carrying the ESP32 flight controller on standoffs";
+  "The interceptor's electronics mount, carrying the flight controller stack and ESP32 board on standoffs";
 export const mountBeatId = "story-build";
 
 /** Callout shown on each beat, by beat id. Beats absent here show none, which

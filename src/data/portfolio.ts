@@ -93,7 +93,7 @@ export const cadProjects = [
     role: "Project Manager",
     dateRange: "June 2026 to Present",
     location: "UIUC",
-    description: "Haylon builds hybrid battery systems for defense and electric aerospace, and partnered with NOBE on a small interceptor drone. As project manager of six developers, I set the 12-week roadmap, wrote every deliverable and rubric, and reviewed all CAD and code. V2 reworks the winglet adapter, encloses the winglet on all four sides, and fillets every sharp corner.",
+    description: "Haylon builds hybrid battery systems for defense and electric aerospace, and partnered with NOBE on a small interceptor drone. As project manager of six developers, I set the 12-week roadmap, wrote every deliverable and rubric, and reviewed all CAD and code. By December the V2 airframe was wired, armed in Betaflight and spinning all four motors, and the team presented its results to Haylon on December 13.",
     tags: ["Autodesk Fusion", "3D Printing", "UAV", "Project Management", "NOBE"],
     glbFileUrl: "/glb/interceptor-final-mount.glb",
     link: { href: "/haylon-fea", label: "Build log and stress analysis" },
@@ -101,7 +101,7 @@ export const cadProjects = [
       {
         label: "Interceptor V2",
         title: "Haylon Technologies Interceptor Drone, V2",
-        description: "Haylon builds hybrid battery systems for defense and electric aerospace, and partnered with NOBE on a small interceptor drone. As project manager of six developers, I set the 12-week roadmap, wrote every deliverable and rubric, and reviewed all CAD and code. V2 reworks the winglet adapter, encloses the winglet on all four sides, and fillets every sharp corner.",
+        description: "Haylon builds hybrid battery systems for defense and electric aerospace, and partnered with NOBE on a small interceptor drone. As project manager of six developers, I set the 12-week roadmap, wrote every deliverable and rubric, and reviewed all CAD and code. By December the V2 airframe was wired, armed in Betaflight and spinning all four motors, and the team presented its results to Haylon on December 13.",
         tags: ["Autodesk Fusion", "MATLAB", "3D Printing", "UAV", "Project Management"],
         glbFileUrl: "/glb/interceptor-final-mount.glb",
       },
@@ -115,15 +115,15 @@ export const cadProjects = [
       {
         label: "Electronics",
         title: "Modular Electronics Mount",
-        description: "The electronics stack rides on standoffs that hang from a screw-on nose cap, so the whole flight stack slides out in one piece for wiring and repairs. It carries the ESP32 flight controller and every joint threads into M3 heat-set inserts, so parts come apart and go back together cleanly, again and again.",
+        description: "The electronics stack rides on standoffs that hang from a screw-on nose cap, so the whole flight stack slides out in one piece for wiring and repairs. It carries the SpeedyBee F405 Mini flight controller and ESC stack plus the ESP32 companion board, and every joint threads into M3 heat-set inserts, so parts come apart and go back together cleanly, again and again.",
         tags: ["ESP32", "M3 Heat-Set Inserts", "Modular Design", "DFM"],
         glbFileUrl: "/glb/electronics-mount.glb",
       },
       {
         label: "Camera",
-        title: "AKK BA3 Camera Mount",
-        description: "A forward mount carries the AKK BA3 FPV camera. It feeds the team's Python vision system, where YOLO and OpenCV detect and track a target and a Kalman filter estimates its 3D position and velocity for the intercept solver.",
-        tags: ["AKK BA3", "FPV", "OpenCV", "YOLO"],
+        title: "Forward Camera Mount",
+        description: "A forward mount on the nose cap, first sized for the AKK BA3 FPV camera specified at kickoff. The team has since moved to an OV2640 module wired to the ESP32, which feeds the vision pipeline that detects the target, locates it, and solves the intercept path.",
+        tags: ["OV2640", "ESP32", "Computer Vision", "FEA"],
         glbFileUrl: "/glb/camera-mount.glb",
       },
     ],
@@ -446,7 +446,7 @@ export const haylonFea = {
       status: "flag" as FeaStatus,
       statusLabel: "Flag, reinforce",
       summary:
-        "Sits on top of the nose cap, held by two screws into heat-set inserts, and protects the AKK BA3 camera during intercept collisions. Reusing the drone depends on this part surviving impact.",
+        "Sits on top of the nose cap, held by two screws into heat-set inserts, and protects the forward camera during intercept collisions. Reusing the drone depends on this part surviving impact.",
       loadCase: "Side impact at 35 m/s",
       loadDetail:
         "Drone mass of 0.25 kg stopping from 35 m/s in 5 ms gives 1,750 N, applied sideways over the 107 mm² side face as a 16.36 MPa traction. A deliberately conservative worst case.",
@@ -516,12 +516,118 @@ export type BuildEntryData = {
   workCompleted: string[];
   photos: BuildPhoto[];
   video?: { src: string; poster: string; label: string; description: string; caption: string };
-  problems: { problem: string; happened: string; fix: string }[];
+  problems?: { problem: string; happened: string; fix: string }[];
   changes?: { part: string; change: string }[];
   statusNote?: string;
 };
 
 export const haylonBuildEntries: BuildEntryData[] = [
+  {
+    id: "entry-4",
+    entry: "Entry 4",
+    date: "December 2026, in progress",
+    title: "Camera integration",
+    intro:
+      "The last hardware step is the onboard camera. The team replaced the analog AKK BA3 specified at kickoff with an OV2640 module wired straight to the ESP32 companion board, which feeds the vision pipeline. A jumper harness covers the data lines, clock, sync, control and power, so the pinout can be proven on the bench before the module goes into the nose cap. Results follow in the next revision of the paper.",
+    workCompleted: [
+      "Wired a bench harness from the OV2640 module to the ESP32-WROOM-32.",
+      "Validating the camera pinout on the bench before mounting the module in the nose cap.",
+    ],
+    photos: [
+      {
+        src: "/projects/build/e4-esp32-camera-harness.jpg",
+        alt: "An ESP32 board on a wooden bench with a bundle of colored jumper wires running in an arc down to a small OV2640 camera module and lens",
+        caption: "Bench harness wiring the OV2640 camera module to the ESP32.",
+      },
+    ] as BuildPhoto[],
+  },
+  {
+    id: "entry-3",
+    entry: "Entry 3",
+    date: "December 2026",
+    title: "Receiver, Betaflight, and a motor that would not spin",
+    intro:
+      "Entry 3 took the wired airframe from Entry 2 to a drone that arms and spins all four motors under Betaflight. The session ran along three threads: the FlySky FS-iA6B receiver went in and was verified, the flight controller was configured from a fresh Betaflight install, and a stuttering motor was traced to deformed stator windings and repaired.",
+    workCompleted: [
+      "Bundled and taped the loose motor and power leads so the receiver and its two antennas fit inside the fuselage.",
+      "Bench-tested the receiver on three AA cells (about 4.5 V, inside its 4.0 to 8.4 V range), confirmed the pinout with jumper wires, then soldered the i-BUS signal to the R6 pad on UART6.",
+      "Configured Betaflight by hand, from the receiver protocol and arm switch to the board alignment, then repaired motor 3 and corrected the motor directions until all four pushed air down.",
+    ],
+    photos: [
+      {
+        src: "/projects/build/e3-cable-management.jpg",
+        alt: "Hands bundling and taping the motor and power leads that hang out of the open end of the black fuselage, with an XT30 connector and red motor nacelles visible",
+        caption: "Bundling and taping the loose leads so the receiver and antennas fit inside the fuselage.",
+      },
+      {
+        src: "/projects/build/e3-receiver-aa-test.jpg",
+        alt: "Two people holding a FlySky receiver wired to three AA batteries taped in series, with the FS-i6 transmitter at the bottom of the frame",
+        caption: "Bench power check. Three AA cells in series confirm the receiver turns on at its rated voltage.",
+      },
+      {
+        src: "/projects/build/e3-receiver-jumper-pinout.jpg",
+        alt: "Jumper wires running from the FS-iA6B receiver up to the flight controller pads at the open top of the upright interceptor, held in place by two people",
+        caption: "Jumper wires from the receiver to the flight controller pads, confirming the pinout before soldering.",
+      },
+      {
+        src: "/projects/build/e3-receiver-soldered.jpg",
+        alt: "The upright interceptor with the FS-iA6B receiver hanging against the fuselage, its red LED lit, and the battery connected beside it",
+        caption: "Receiver soldered to the flight controller. The solid red LED shows it powered and bound.",
+      },
+      {
+        src: "/projects/build/e3-motor3-desoldered.jpg",
+        alt: "The interceptor lying on its side on a workbench with its motors exposed and the ESC pulled out beside it, while teammates work in the background",
+        caption: "Motor 3 desoldered from the ESC to isolate the fault.",
+      },
+      {
+        src: "/projects/build/e3-motor3-resoldered.jpg",
+        alt: "A hand holding the interceptor while a soldering iron joins the stripped, extended blue motor leads held in a helping-hands clip",
+        caption: "Motor 3's extended leads stripped and resoldered with fresh splices.",
+      },
+      {
+        src: "/projects/build/e3-motor3-stator-repair.jpg",
+        alt: "Hands using tweezers and a tool to work on a small motor stator held in clips, with an opened motor bell and a red nacelle cap on the bench",
+        caption: "Reseating the deformed stator windings that bound against the bell.",
+      },
+      {
+        src: "/projects/build/e3-packing.jpg",
+        alt: "Hands sliding the battery and wiring back into the open end of the black fuselage, with the motors and red nacelle tips around it",
+        caption: "Packing the electronics, receiver and battery back into the fuselage.",
+      },
+    ] as BuildPhoto[],
+    problems: [
+      {
+        problem: "Receiver bound but invisible",
+        happened: "The transmitter showed a healthy link, yet Betaflight raised an RXLOSS flag. Serial RX was enabled on UART2 while the signal wire sat on R6.",
+        fix: "Serial RX moved to UART6.",
+      },
+      {
+        problem: "i-BUS missing from the firmware",
+        happened: "The receiver menu was locked to CRSF, because the Betaflight cloud build only included that protocol.",
+        fix: "Reflashed with IBUS added, then UART6 and the IBUS provider set again.",
+      },
+      {
+        problem: "Board mounted vertically",
+        happened: "The stack stands upright in the nose, so the accelerometer read about 80 degrees of pitch on a level airframe and blocked arming.",
+        fix: "align_board_pitch = 90 in the CLI, then an accelerometer calibration with the stack fully seated.",
+      },
+      {
+        problem: "Flight controller went dead",
+        happened: "After resoldering the receiver, the board showed no LEDs on battery or USB. Solder residue had bridged the neighboring GND and 5 V pads.",
+        fix: "Residue cleared, board recovered. Continuity check between 5 V and GND before power on that pad row.",
+      },
+      {
+        problem: "Motor 3 stuttered",
+        happened: "It started and stopped while the other three spun clean. Fresh solder joints and splices did not help, and the bell dragged by hand.",
+        fix: "Several stator windings had wrapped back over themselves. Reseated them, and the motor spun up cleanly.",
+      },
+      {
+        problem: "Three motors spun backwards",
+        happened: "On the first props-on test motor 3 pushed the airframe up while motors 1, 2 and 4 pulled it down.",
+        fix: "Spin direction of motors 1, 2 and 4 reversed in Betaflight.",
+      },
+    ],
+  },
   {
     id: "entry-2",
     entry: "Entry 2",
@@ -668,34 +774,95 @@ export const haylonBuildEntries: BuildEntryData[] = [
   },
 ];
 
+// Reviews with Haylon's founder, from the project paper (sections 2.4 and 4)
+// and the slides shown at each. Newest first. Rendered as the third tab on
+// /haylon-fea; #reviews or a review id opens it.
+export type ReviewSlide = { src: string; alt: string; caption: string };
+
+export const haylonReviews: { id: string; name: string; date: string; summary: string; points: string[]; slides: ReviewSlide[] }[] = [
+  {
+    id: "final-review",
+    name: "Final presentation",
+    date: "December 13, 2026, NOBE Illinois showcase",
+    summary:
+      "The end-of-semester review picked up where the midpoint left off: a recap of Version 1, the build timeline, the tracking software, the structural analysis, the assembly and integration work, the Version 2 changes, and a motor test.",
+    points: [
+      "Version 2 changes: a new winglet connection, a reinforced tail base, resized heat-set insert holes, and chamfered screw holes in the electronics mount.",
+      "Tracking software framed in three stages: detect the target in the camera view, locate it relative to the interceptor, and compute the path to intercept it.",
+      "Three deliverables to Haylon: the assembled drone with all core electronics, a vision model that targets a set object and solves the intercept path in real time, and the project paper.",
+    ],
+    slides: [
+      {
+        src: "/projects/reviews/final-timeline.jpg",
+        alt: "Slide titled Timeline and Deliverables: a timeline from October to December with photos and milestones, from MATLAB stress simulations on October 25 through initial assembly, rewiring and final assembly with the camera on December 6",
+        caption: "Build timeline, October through December.",
+      },
+      {
+        src: "/projects/reviews/final-v2-key-changes.jpg",
+        alt: "Slide titled V2 Key Design Changes: an exploded render of the interceptor flanked by four callouts for the winglet connection, the tail base, the heat-set insert size and the chamfered screw holes",
+        caption: "The four Version 2 design changes.",
+      },
+      {
+        src: "/projects/reviews/final-tracking-software.jpg",
+        alt: "Slide titled Autonomous Tracking Software: a live camera frame locking onto a small drone held by a person, with distance, bearing and time-to-intercept readouts, above a Detect, Locate, Intercept flow",
+        caption: "Detect, locate and intercept stages of the tracking software.",
+      },
+      {
+        src: "/projects/reviews/final-what-haylon-gets.jpg",
+        alt: "Slide titled What Haylon Gets, with three panels: the assembled drone for hardware, a simulation screenshot for software, and the project paper for documentation",
+        caption: "What Haylon receives at the end of the semester.",
+      },
+    ],
+  },
+  {
+    id: "midpoint-review",
+    name: "Midpoint review",
+    date: "October 2026",
+    summary:
+      "Held halfway through the semester, before any part was printed. The team walked Haylon through the client objectives, the four competition designs, the three features carried into the final airframe, and the Version 1 highlights.",
+    points: [
+      "First live demo of the tracking software: the camera locks onto the BETAFPV Pavo Femto test drone and overlays distance, bearing and time to interception.",
+      "Plan for the second half: manufacture and wire the final design, fly it to test Haylon's battery, and record an intercept demo.",
+      "Software plan: train the detection model on hundreds of real drone images, steer the drone from the onboard camera, and improve depth accuracy.",
+    ],
+    slides: [
+      {
+        src: "/projects/reviews/midpoint-software-demo.jpg",
+        alt: "Slide titled Software, Tracking and Interception: a camera frame with a green lock box on a small drone held up by a person, and a sidebar reading distance 1.03 meters, intercept in 0.20 seconds, confidence 70 percent",
+        caption: "The tracking HUD demo shown at the midpoint.",
+      },
+    ],
+  },
+];
+
 // The current main project's paper, shown as a page stack in the story act.
-// Source: NOBE_X_Haylon_Technologies__Project_Paper, working draft, Nov 2026.
+// Source: NOBE_X_Haylon_Technologies__Project_Paper, working draft, Dec 2026.
 // Page images are rendered from the PDF at 110 dpi (pdftoppm), 935 x 1210.
 export type PaperPage = { src: string; page: number; label: string; alt: string };
 
 export const currentPaper = {
   title: "NOBE X Haylon Technologies: UAV Interceptor Project Paper",
-  status: "Working draft, November 2026",
-  pageCount: 22,
+  status: "Working draft, December 2026",
+  pageCount: 31,
   pdfUrl: "/papers/haylon-interceptor-paper.pdf",
   pages: [
     {
-      src: "/papers/page-1.jpg",
+      src: "/papers/paper-dec-p1.jpg",
       page: 1,
       label: "Abstract",
-      alt: "Page 1 of the project paper: the title, author list, and abstract summarising the interceptor's design, two build sessions, and five FEA studies",
+      alt: "Page 1 of the project paper: the title, author list, and abstract summarising the interceptor's design, three build sessions, five FEA studies, and the two reviews with Haylon",
     },
     {
-      src: "/papers/page-9.jpg",
-      page: 9,
+      src: "/papers/paper-dec-p11.jpg",
+      page: 11,
       label: "Final design",
-      alt: "Page 9 of the project paper: section 2.4, the final integrated interceptor design, with a full render of version 2 and notes on the airframe and modular electronics bay",
+      alt: "Page 11 of the project paper: a render of the final version 2 interceptor and the slide summarising its four key design changes",
     },
     {
-      src: "/papers/page-19.jpg",
-      page: 19,
+      src: "/papers/paper-dec-p28.jpg",
+      page: 28,
       label: "Camera mount FEA",
-      alt: "Page 19 of the project paper: the camera mount stress analysis under a 35 meter per second impact, with stress and displacement plots and the failed safety factor",
+      alt: "Page 28 of the project paper: the camera mount stress analysis under a 35 meter per second impact, with stress and displacement plots and the failed safety factor",
     },
   ] as PaperPage[],
 };
