@@ -313,7 +313,13 @@ export default function Home() {
             </p>
           </ScrollFade>
 
-          {/* The interceptor: the page's one bright moment. */}
+        </div>
+
+        {/* The interceptor and its sub-card on one graphite band, like the FEA
+            campaign. Plinths lift to graphite-2 and the accent switches to
+            haylon-light, since the base green fails contrast on graphite. */}
+        <div className="bg-graphite text-graphite-ink mb-28 md:mb-36">
+          <div className="container mx-auto px-6 py-16 md:py-20">
           {"slides" in FEATURED[0] && (
             <ScrollFade className="mb-14 md:mb-16">
               <ProjectCarousel
@@ -322,22 +328,28 @@ export default function Home() {
                 slides={(FEATURED[0] as any).slides}
                 link={(FEATURED[0] as any).link}
                 featured
+                onGraphite
               />
             </ScrollFade>
           )}
 
           {/* Sub-card: the rest of the interceptor's models, indented under it. */}
-          <ScrollFade className="mb-28 md:mb-36 lg:pl-[8.333%]">
-            <div className="border-t border-rule pt-8">
+          <ScrollFade className="lg:pl-[8.333%]">
+            <div className="pt-8" style={{ borderTop: "1px solid rgba(169,165,156,0.35)" }}>
               <ProjectCarousel
                 organization={haylonArchive.organization}
                 dateRange={haylonArchive.dateRange}
                 slides={haylonArchive.slides}
                 ariaLabel="More models from the Haylon interceptor"
                 compact
+                onGraphite
               />
             </div>
           </ScrollFade>
+          </div>
+        </div>
+
+        <div className="container mx-auto px-6">
 
           {/* Canary drone: mirrored, text first. Every model sits on graphite. */}
           <ScrollFade>

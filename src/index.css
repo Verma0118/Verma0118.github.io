@@ -18,6 +18,7 @@
  *   haylon            the accent. Used ONLY on the Haylon interceptor, the
  *                     one bright moment on the page. 5.7:1 on paper. Never
  *                     on graphite, where it fails contrast.
+ *   haylon-light      the accent on a graphite band, 7.2:1 on graphite.
  */
 /* `static` so every token is emitted on :root even when no utility uses it;
    components also read them as var(--color-*) in inline styles. */
@@ -33,6 +34,8 @@
   --color-graphite-ink: #EDEAE3;
   --color-graphite-ink-2: #A9A59C;
   --color-haylon: #1F6B4A;
+  /* The accent on a graphite band: 7.2:1 on graphite, 6.1:1 on graphite-2. */
+  --color-haylon-light: #6CC497;
 
   --font-sans: 'Hanken Grotesk Variable', 'Helvetica Neue', Arial, sans-serif;
   --font-display: 'Newsreader Variable', Georgia, serif;
@@ -151,6 +154,19 @@
   .btn-haylon:hover {
     background-color: var(--color-haylon);
     color: var(--color-paper);
+  }
+  /* Haylon on a graphite band: the light accent, filled on hover. */
+  .btn-haylon-dark {
+    border-color: var(--color-haylon-light);
+    color: var(--color-haylon-light);
+  }
+  .btn-haylon-dark:hover {
+    background-color: var(--color-haylon-light);
+    color: var(--color-graphite);
+  }
+  .btn-haylon-dark:focus-visible {
+    outline: 2px solid var(--color-haylon-light);
+    outline-offset: 3px;
   }
   /* Graphite-band variant: light rule and text, light fill on hover. */
   .btn-on-graphite {

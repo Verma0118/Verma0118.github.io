@@ -24,6 +24,8 @@ interface ProjectCarouselProps {
   compact?: boolean;
   /** Accessible name for the whole card; defaults to the first slide's title. */
   ariaLabel?: string;
+  /** Sitting on a graphite band: plinth lifts to graphite-2, text goes light. */
+  onGraphite?: boolean;
 }
 
 const arrow =
@@ -34,7 +36,10 @@ const arrow =
  * viewer, and a narrow text column beside it. White PLA prints sit on the dark
  * ground so their form reads; the model list runs underneath as text tabs.
  */
-export function ProjectCarousel({ organization, dateRange, slides, link, featured = false, compact = false, ariaLabel }: ProjectCarouselProps) {
+export function ProjectCarousel({ organization, dateRange, slides, link, featured = false, compact = false, ariaLabel, onGraphite = false }: ProjectCarouselProps) {
+  const t = onGraphite
+    ? { plinth: "bg-graphite-2", title: "text-graphite-ink", body: "text-graphite-ink-2", tabOn: "text-graphite-ink border-graphite-ink", tabOff: "text-graphite-ink-2 border-transparent hover:text-graphite-ink", focus: "outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-graphite-ink", accent: "bg-haylon-light" }
+    : { plinth: "bg-graphite", title: "text-ink", body: "text-ink-2", tabOn: "text-ink border-ink", tabOff: "text-ink-2 border-transparent hover:text-ink", focus: "focus-ring", accent: "bg-haylon" };
   const [i, setI] = useState(0);
   const slide = slides[i];
   const go = (n: number) => setI((n + slides.length) % slides.length);
@@ -55,7 +60,7 @@ export function ProjectCarousel({ organization, dateRange, slides, link, feature
       aria-label={ariaLabel ?? slides[0].title}
     >
       <div className="lg:col-span-8">
-        <div className={`relative bg-graphite text-graphite-ink-2 ${compact ? "h-[320px] md:h-[400px] lg:h-[460px]" : "h-[380px] md:h-[480px] lg:h-[600px]"}`}>
+        <div className={`relative ${t.plinth} text-graphite-ink-2 ${compact ? "h-[320px] md:h-[400px] lg:h-[460px]" : "h-[380px] md:h-[480px] lg:h-[600px]"}`}>
           <ModelViewerWrapper key={slide.glbFileUrl} src={slide.glbFileUrl} alt={slide.title} className="w-full h-full" />
 
           <div className="absolute left-4 bottom-4 z-20 flex gap-2">
@@ -70,7 +75,7 @@ export function ProjectCarousel({ organization, dateRange, slides, link, feature
 
         {groups.map((g) => (
           <div key={g.name ?? "models"} className="mt-3">
-            {g.name && <p className="text-[14px] text-ink-2 mt-4 mb-0.5" id={`grp-${g.name.replace(/\W+/g, "-")}`}>{g.name}</p>}
+            {g.name && <p className={`text-[14px] ${t.body} mt-4 mb-0.5`} id={`grp-${g.name.replace(/\W+/g, "-")}`}>{g.name}</p>}
             <div
               className="flex flex-wrap gap-x-6 gap-y-1"
               role="tablist"
@@ -82,9 +87,7 @@ export function ProjectCarousel({ organization, dateRange, slides, link, feature
                   role="tab"
                   aria-selected={n === i}
                   onClick={() => setI(n)}
-                  className={`h-10 text-[15px] border-b transition-colors focus-ring ${
-                    n === i ? "text-ink border-ink" : "text-ink-2 border-transparent hover:text-ink"
-                  }`}
+                  className={`h-10 text-[15px] border-b transition-colors ${t.focus} ${n === i ? t.tabOn : t.tabOff}`}
                 >
                   {s.label}
                 </button>
@@ -95,27 +98,29 @@ export function ProjectCarousel({ organization, dateRange, slides, link, feature
       </div>
 
       <div className="lg:col-span-4 lg:pt-2" aria-live="polite">
-        {featured && <span aria-hidden="true" className="block w-16 h-px bg-haylon mb-6" />}
-        <p className="text-[15px] text-ink-2 mb-5 leading-relaxed">
+        {featured && <span aria-hidden="true" className={`block w-16 h-px ${t.accent} mb-6`} />}
+        <p className={`text-[15px] ${t.body} mb-5 leading-relaxed`}>
           {organization}
           <br />
           {dateRange}
         </p>
         <h3
-          className="text-ink mb-5 leading-[1.08]"
+          className={`${t.title} mb-5 leading-[1.08]`}
           style={{ fontSize: compact ? "clamp(1.5rem, 2vw, 1.75rem)" : "clamp(1.75rem, 2.6vw, 2.25rem)" }}
         >
           {slide.title}
         </h3>
-        <p className="text-[18px] leading-relaxed text-ink-2 mb-6">{slide.description}</p>
-        <p className="tag-run mb-8">
+        <p className={`text-[18px] leading-relaxed ${t.body} mb-6`}>{slide.description}</p>
+        <p className="tag-run mb-8" style={onGraphite ? { color: "var(--color-graphite-ink-2)" } : undefined}>
           <span className="sr-only">Tools: </span>
           {slide.tags.join(", ")}
         </p>
         {link && (
           <Link
             href={link.href}
-            className={`group btn-outline btn-lg focus-ring ${featured ? "btn-haylon" : ""}`}
+            className={`group btn-outline btn-lg ${
+              onGraphite ? (featured ? "btn-haylon-dark" : "btn-on-graphite") : `focus-ring ${featured ? "btn-haylon" : ""}`
+            }`}
           >
             {link.label}
             <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" strokeWidth={1.5} aria-hidden="true" />
