@@ -320,6 +320,12 @@ export default function Home() {
             haylon-light, since the base green fails contrast on graphite. */}
         <div className="bg-graphite text-graphite-ink mb-28 md:mb-36">
           <div className="container mx-auto px-6 py-16 md:py-20">
+          <ScrollFade className="mb-12 md:mb-14">
+            <h3 className="flex items-center gap-3 text-graphite-ink leading-tight" style={{ fontSize: "clamp(1.5rem, 2.2vw, 2rem)" }}>
+              <span aria-hidden="true" className="inline-block w-2.5 h-2.5 rounded-full bg-haylon-light" />
+              Currently working on
+            </h3>
+          </ScrollFade>
           {"slides" in FEATURED[0] && (
             <ScrollFade className="mb-14 md:mb-16">
               <ProjectCarousel
@@ -329,6 +335,7 @@ export default function Home() {
                 link={(FEATURED[0] as any).link}
                 featured
                 onGraphite
+                headingLevel={4}
               />
             </ScrollFade>
           )}
@@ -343,6 +350,7 @@ export default function Home() {
                 ariaLabel="More models from the Haylon interceptor"
                 compact
                 onGraphite
+                headingLevel={4}
               />
             </div>
           </ScrollFade>
@@ -351,6 +359,12 @@ export default function Home() {
 
         <div className="container mx-auto px-6">
 
+          <ScrollFade className="mb-12 md:mb-14">
+            <h3 className="text-ink leading-tight" style={{ fontSize: "clamp(1.5rem, 2.2vw, 2rem)" }}>
+              Previous work
+            </h3>
+          </ScrollFade>
+
           {/* Canary drone: mirrored, text first. Every model sits on graphite. */}
           <ScrollFade>
             <article aria-label={FEATURED[1].title} className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-end">
@@ -358,9 +372,9 @@ export default function Home() {
                 <p className="text-[15px] text-ink-2 mb-5 leading-relaxed">
                   {FEATURED[1].organization}<br />{FEATURED[1].dateRange}
                 </p>
-                <h3 className="text-ink mb-5 leading-[1.08]" style={{ fontSize: "clamp(1.75rem, 2.6vw, 2.25rem)" }}>
+                <h4 className="text-ink mb-5 leading-[1.08]" style={{ fontSize: "clamp(1.75rem, 2.6vw, 2.25rem)" }}>
                   {FEATURED[1].title}
-                </h3>
+                </h4>
                 <p className="text-[18px] leading-relaxed text-ink-2 mb-6">{FEATURED[1].description}</p>
                 <p className="tag-run"><span className="sr-only">Tools: </span>{FEATURED[1].tags.join(", ")}</p>
               </div>

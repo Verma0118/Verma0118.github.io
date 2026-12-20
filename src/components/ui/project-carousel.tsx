@@ -26,6 +26,8 @@ interface ProjectCarouselProps {
   ariaLabel?: string;
   /** Sitting on a graphite band: plinth lifts to graphite-2, text goes light. */
   onGraphite?: boolean;
+  /** Title level. 4 when the card sits under a "Currently working on" label. */
+  headingLevel?: 3 | 4;
 }
 
 const arrow =
@@ -36,7 +38,8 @@ const arrow =
  * viewer, and a narrow text column beside it. White PLA prints sit on the dark
  * ground so their form reads; the model list runs underneath as text tabs.
  */
-export function ProjectCarousel({ organization, dateRange, slides, link, featured = false, compact = false, ariaLabel, onGraphite = false }: ProjectCarouselProps) {
+export function ProjectCarousel({ organization, dateRange, slides, link, featured = false, compact = false, ariaLabel, onGraphite = false, headingLevel = 3 }: ProjectCarouselProps) {
+  const Heading = headingLevel === 4 ? "h4" : "h3";
   const t = onGraphite
     ? { plinth: "bg-graphite-2", title: "text-graphite-ink", body: "text-graphite-ink-2", tabOn: "text-graphite-ink border-graphite-ink", tabOff: "text-graphite-ink-2 border-transparent hover:text-graphite-ink", focus: "outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-graphite-ink", accent: "bg-haylon-light" }
     : { plinth: "bg-graphite", title: "text-ink", body: "text-ink-2", tabOn: "text-ink border-ink", tabOff: "text-ink-2 border-transparent hover:text-ink", focus: "focus-ring", accent: "bg-haylon" };
@@ -104,12 +107,12 @@ export function ProjectCarousel({ organization, dateRange, slides, link, feature
           <br />
           {dateRange}
         </p>
-        <h3
+        <Heading
           className={`${t.title} mb-5 leading-[1.08]`}
           style={{ fontSize: compact ? "clamp(1.5rem, 2vw, 1.75rem)" : "clamp(1.75rem, 2.6vw, 2.25rem)" }}
         >
           {slide.title}
-        </h3>
+        </Heading>
         <p className={`text-[18px] leading-relaxed ${t.body} mb-6`}>{slide.description}</p>
         <p className="tag-run mb-8" style={onGraphite ? { color: "var(--color-graphite-ink-2)" } : undefined}>
           <span className="sr-only">Tools: </span>
