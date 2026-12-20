@@ -403,32 +403,38 @@ export default function Home() {
             </p>
           </ScrollFade>
 
-          <ScrollFade className="mb-20">
+        </div>
+
+        {/* The intercept sim on a graphite band, like the FEA campaign: its
+            screenshots are dark UI, so they sit into the ground. */}
+        <div className="bg-graphite text-graphite-ink mb-20">
+          <div className="container mx-auto px-6 py-16 md:py-20">
+          <ScrollFade>
             <article aria-labelledby="sw-lead" className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
               <div className="lg:col-span-7 order-1">
-                <ImageTabs images={softwareProjects[0].images!} />
+                <ImageTabs images={softwareProjects[0].images!} onGraphite />
               </div>
               <div className="lg:col-span-5 order-2">
-                <p className="text-[15px] text-ink-2 mb-4">{softwareProjects[0].kind}</p>
-                <h3 id="sw-lead" className="text-ink mb-5 leading-[1.08]" style={{ fontSize: "clamp(1.75rem, 2.6vw, 2.25rem)" }}>
+                <p className="text-[15px] text-graphite-ink-2 mb-4">{softwareProjects[0].kind}</p>
+                <h3 id="sw-lead" className="mb-5 leading-[1.08]" style={{ fontSize: "clamp(1.75rem, 2.6vw, 2.25rem)" }}>
                   {softwareProjects[0].title}
                 </h3>
-                <p className="text-[18px] leading-relaxed text-ink-2 mb-8">{softwareProjects[0].description}</p>
-                <ol className="flex flex-wrap items-center gap-x-3 gap-y-2 mb-8 list-none p-0 font-display text-ink text-[22px]" aria-label="Control sequence">
+                <p className="text-[18px] leading-relaxed text-graphite-ink-2 mb-8">{softwareProjects[0].description}</p>
+                <ol className="flex flex-wrap items-center gap-x-3 gap-y-2 mb-8 list-none p-0 font-display text-graphite-ink text-[22px]" aria-label="Control sequence">
                   {softwareProjects[0].steps!.map((step, i, all) => (
                     <li key={step} className="flex items-center gap-3">
                       <span>{step}</span>
-                      {i < all.length - 1 && <ArrowRight className="w-4 h-4 text-ink-3" strokeWidth={1.5} aria-hidden="true" />}
+                      {i < all.length - 1 && <ArrowRight className="w-4 h-4 text-graphite-ink-2" strokeWidth={1.5} aria-hidden="true" />}
                     </li>
                   ))}
                 </ol>
-                <p className="tag-run mb-8"><span className="sr-only">Tools: </span>{softwareProjects[0].tags.join(", ")}</p>
+                <p className="tag-run mb-8" style={{ color: "var(--color-graphite-ink-2)" }}><span className="sr-only">Tools: </span>{softwareProjects[0].tags.join(", ")}</p>
                 {softwareProjects[0].githubUrl && (
                   <a
                     href={softwareProjects[0].githubUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 text-[15px] font-medium text-ink link-rule focus-ring"
+                    className="group btn-outline btn-lg btn-on-graphite"
                   >
                     View on GitHub <ArrowUpRight className="w-4 h-4" strokeWidth={1.5} aria-hidden="true" />
                   </a>
@@ -436,6 +442,10 @@ export default function Home() {
               </div>
             </article>
           </ScrollFade>
+          </div>
+        </div>
+
+        <div className="container mx-auto px-6">
 
           <ul className="list-none p-0 m-0 border-t border-rule">
             {softwareProjects.slice(1).map((project) => {
@@ -504,7 +514,7 @@ export default function Home() {
                   {"link" in project && (
                     <Link
                       href={(project as any).link.href}
-                      className="group inline-flex items-center gap-2 text-[15px] font-medium text-graphite-ink underline underline-offset-[0.3em] decoration-1 decoration-graphite-ink-2 hover:decoration-graphite-ink outline-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-graphite-ink"
+                      className="group btn-outline btn-lg btn-on-graphite"
                     >
                       {(project as any).link.label}
                       <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" strokeWidth={1.5} aria-hidden="true" />

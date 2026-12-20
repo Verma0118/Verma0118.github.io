@@ -115,8 +115,7 @@ export function ProjectCarousel({ organization, dateRange, slides, link, feature
         {link && (
           <Link
             href={link.href}
-            className={`group inline-flex items-center gap-2 text-[15px] font-medium link-rule focus-ring ${featured ? "text-haylon" : "text-ink"}`}
-            style={featured ? { textDecorationColor: "var(--color-haylon)" } : undefined}
+            className={`group btn-outline btn-lg focus-ring ${featured ? "btn-haylon" : ""}`}
           >
             {link.label}
             <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" strokeWidth={1.5} aria-hidden="true" />

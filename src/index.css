@@ -143,6 +143,28 @@
   .btn-outline:active {
     transform: translateY(1px);
   }
+  /* Haylon variant: the interceptor's accent, on paper only. */
+  .btn-haylon {
+    border-color: var(--color-haylon);
+    color: var(--color-haylon);
+  }
+  .btn-haylon:hover {
+    background-color: var(--color-haylon);
+    color: var(--color-paper);
+  }
+  /* Graphite-band variant: light rule and text, light fill on hover. */
+  .btn-on-graphite {
+    border-color: var(--color-graphite-ink-2);
+    color: var(--color-graphite-ink);
+  }
+  .btn-on-graphite:hover {
+    background-color: var(--color-graphite-ink);
+    color: var(--color-graphite);
+  }
+  .btn-on-graphite:focus-visible {
+    outline: 2px solid var(--color-graphite-ink);
+    outline-offset: 3px;
+  }
 
   .focus-ring {
     outline: none;

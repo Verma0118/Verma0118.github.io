@@ -63,10 +63,18 @@ function BuildEntry({ entry, reveal }: { entry: BuildEntryData; reveal: Reveal }
       </motion.div>
 
       {/* Photos, and the clip when the entry has one */}
-      <motion.section {...reveal()} aria-labelledby={`${entry.id}-photos-heading`} className={problems.length || entry.changes ? "mb-24" : ""}>
+      {/* Photos run full bleed on a graphite band, like the FEA campaign on
+          the home page: bench photos read better on the dark ground. */}
+      <motion.section
+        {...reveal()}
+        aria-labelledby={`${entry.id}-photos-heading`}
+        className={`bg-graphite text-graphite-ink ${problems.length || entry.changes ? "mb-24" : ""}`}
+        style={{ marginInline: "calc(50% - 50vw)" }}
+      >
+        <div className="max-w-6xl mx-auto px-6 py-16 md:py-20">
         <h3
           id={`${entry.id}-photos-heading`}
-          className="text-2xl md:text-3xl text-ink mb-8"
+          className="text-2xl md:text-3xl mb-8"
         >
           From the bench
         </h3>
@@ -77,10 +85,10 @@ function BuildEntry({ entry, reveal }: { entry: BuildEntryData; reveal: Reveal }
                 href={photo.src}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={`block relative overflow-hidden group focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink ${
+                className={`block relative overflow-hidden group outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-graphite-ink ${
                   photo.wide ? "aspect-[21/10]" : "aspect-square"
                 }`}
-                style={{ backgroundColor: "var(--color-graphite)" }}
+                style={{ backgroundColor: "var(--color-graphite-2)" }}
               >
                 <img
                   src={photo.src}
@@ -90,7 +98,7 @@ function BuildEntry({ entry, reveal }: { entry: BuildEntryData; reveal: Reveal }
                 />
                 <span className="sr-only"> (opens full size in a new tab)</span>
               </a>
-              <figcaption className="text-[15px] leading-relaxed text-ink-2 mt-2">{photo.caption}</figcaption>
+              <figcaption className="text-[15px] leading-relaxed text-graphite-ink-2 mt-2">{photo.caption}</figcaption>
             </figure>
           ))}
         </div>
@@ -106,15 +114,16 @@ function BuildEntry({ entry, reveal }: { entry: BuildEntryData; reveal: Reveal }
                 preload="none"
                 aria-label={entry.video.label}
                 className="block w-full"
-                style={{ backgroundColor: "var(--color-graphite)" }}
+                style={{ backgroundColor: "var(--color-graphite-2)" }}
               />
             </div>
             <figcaption className="md:col-span-8 lg:col-span-6">
-              <p className="text-[17px] leading-relaxed text-ink-2 mb-3">{entry.video.caption}</p>
-              <p className="text-[15px] leading-relaxed text-ink-2 max-w-[60ch]">{entry.video.description}</p>
+              <p className="text-[17px] leading-relaxed text-graphite-ink-2 mb-3">{entry.video.caption}</p>
+              <p className="text-[15px] leading-relaxed text-graphite-ink-2 max-w-[60ch]">{entry.video.description}</p>
             </figcaption>
           </figure>
         )}
+        </div>
       </motion.section>
 
       {/* Problems found */}

@@ -96,7 +96,7 @@ export const cadProjects = [
     description: "Haylon builds hybrid battery systems for defense and electric aerospace, and partnered with NOBE on a small interceptor drone. As project manager of six developers, I set the 12-week roadmap, wrote every deliverable and rubric, and reviewed all CAD and code. By December the V2 airframe was wired, armed in Betaflight and spinning all four motors, and the team presented its results to Haylon on December 13.",
     tags: ["Autodesk Fusion", "3D Printing", "UAV", "Project Management", "NOBE"],
     glbFileUrl: "/glb/interceptor-final-mount.glb",
-    link: { href: "/haylon-fea", label: "Build log and stress analysis" },
+    link: { href: "/haylon-fea", label: "Build log, analysis and reviews" },
     slides: [
       {
         label: "Interceptor V2",

@@ -67,7 +67,7 @@ export function PublicLayout({
   }, [navHidden, mobileMenuOpen]);
 
   return (
-    <div className="min-h-[100dvh] flex flex-col relative bg-paper">
+    <div className="min-h-[100dvh] flex flex-col relative bg-paper overflow-x-clip">
       <div ref={sentinelRef} aria-hidden="true" className="absolute top-0 left-0 h-12 w-px pointer-events-none" />
       <a
         href={skipTarget}
