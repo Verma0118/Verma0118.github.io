@@ -1,4 +1,7 @@
-import { personalInfo, cadProjects, softwareProjects, simulationProjects, haylonArchive } from "@/data/portfolio";
+import { personalInfo, cadProjects, softwareProjects, simulationProjects, haylonArchive, haylonBuildEntries } from "@/data/portfolio";
+
+// The interceptor's headline result, shown on its band under the main card.
+const firstHover = haylonBuildEntries.find((e) => e.milestone?.id === "first-hover")?.milestone;
 import { PublicLayout } from "@/components/layout/public-layout";
 import { ModelViewerWrapper } from "@/components/ui/model-viewer-wrapper";
 import { ScrollFade } from "@/components/ui/scroll-fade";
@@ -337,6 +340,33 @@ export default function Home() {
                 onGraphite
                 headingLevel={4}
               />
+            </ScrollFade>
+          )}
+
+          {/* The first hover: the photo that shows the interceptor flying. */}
+          {firstHover && (
+            <ScrollFade className="mb-14 md:mb-16">
+              <article aria-labelledby="first-hover-home" className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+                <div className="lg:col-span-7 relative aspect-[4/3] overflow-hidden bg-graphite-2">
+                  <img
+                    src={firstHover.photo.src}
+                    alt={firstHover.photo.alt}
+                    loading="lazy"
+                    className="absolute inset-0 w-full h-full object-cover"
+                  />
+                </div>
+                <div className="lg:col-span-5">
+                  <p className="text-[15px] text-graphite-ink-2 mb-4">{firstHover.date}</p>
+                  <h4 id="first-hover-home" className="text-graphite-ink mb-5 leading-[1.08]" style={{ fontSize: "clamp(1.75rem, 2.6vw, 2.25rem)" }}>
+                    {firstHover.title}
+                  </h4>
+                  <p className="text-[18px] leading-relaxed text-graphite-ink-2 mb-8">{firstHover.body}</p>
+                  <Link href={`/haylon-fea#${firstHover.id}`} className="group btn-outline btn-lg btn-on-graphite">
+                    Read about the first hover
+                    <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" strokeWidth={1.5} aria-hidden="true" />
+                  </Link>
+                </div>
+              </article>
             </ScrollFade>
           )}
 

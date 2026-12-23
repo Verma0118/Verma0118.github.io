@@ -106,8 +106,8 @@ reviewed all CAD and code.
     \caption{Interceptor V2 in Fusion 360.}
   \end{subfigure}\hfill
   \begin{subfigure}[t]{0.32\textwidth}
-    \centering\includegraphics[width=\linewidth,height=0.75\linewidth,keepaspectratio]{assembled-front.jpg}
-    \caption{The assembled airframe, Nov 10.}
+    \centering\includegraphics[width=\linewidth,height=0.75\linewidth,keepaspectratio]{first-hover.jpg}
+    \caption{First stable hover, Dec 21.}
   \end{subfigure}\hfill
   \begin{subfigure}[t]{0.32\textwidth}
     \centering\includegraphics[width=\linewidth,height=0.75\linewidth,keepaspectratio]{camera-stress.png}
@@ -124,13 +124,14 @@ reviewed all CAD and code.
         second produced a fully soldered airframe; the third integrated the
         receiver, brought the flight controller up in Betaflight, and repaired a
         motor with deformed stator windings and a flight controller shorted by
-        solder. The drone now arms and spins all four motors.
+        solder. On December 21 the airframe flew its first stable hover under
+        pilot control.
   \item Presented progress to Haylon's founder at a midpoint review in October
         and a final presentation on December 13, 2026.
   \item Wrote the FEA deliverable and reviewed all five MATLAB PDE Toolbox part
         studies against a required safety factor of 2.0, catching the camera
         mount at a safety factor of 0.995 under a \SI{35}{m/s} side impact and
-        specifying reinforcement before powered flight.
+        specifying reinforcement before high-speed impact testing.
   \item Direct development of a Python vision pipeline that locks onto a test
         drone and reports live distance, bearing, and time to intercept, built
         to steer the UAV through an ESP32 via Betaflight MSP Override.
@@ -156,7 +157,7 @@ reviewed all CAD and code.
 \end{table}
 
 The full working draft, \emph{NOBE X Haylon Technologies: UAV Interceptor
-Project Paper} (31 pages), covers the design competition, three build sessions,
+Project Paper} (32 pages), covers the design competition, three build sessions and the first hover,
 both reviews with Haylon,
 the electronics architecture, and every FEA study in detail:
 \href{https://verma0118.github.io/papers/haylon-interceptor-paper.pdf}{verma0118.github.io/papers/haylon-interceptor-paper.pdf}.

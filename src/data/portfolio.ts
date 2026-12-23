@@ -93,7 +93,7 @@ export const cadProjects = [
     role: "Project Manager",
     dateRange: "June 2026 to Present",
     location: "UIUC",
-    description: "Haylon builds hybrid battery systems for defense and electric aerospace, and partnered with NOBE on a small interceptor drone. As project manager of six developers, I set the 12-week roadmap, wrote every deliverable and rubric, and reviewed all CAD and code. By December the V2 airframe was wired, armed in Betaflight and spinning all four motors, and the team presented its results to Haylon on December 13.",
+    description: "Haylon builds hybrid battery systems for defense and electric aerospace, and partnered with NOBE on a small interceptor drone. As project manager of six developers, I set the 12-week roadmap, wrote every deliverable and rubric, and reviewed all CAD and code. The team presented its results to Haylon on December 13, and on December 21 the wired V2 airframe flew its first stable hover under pilot control.",
     tags: ["Autodesk Fusion", "3D Printing", "UAV", "Project Management", "NOBE"],
     glbFileUrl: "/glb/interceptor-final-mount.glb",
     link: { href: "/haylon-fea", label: "Build log, analysis and reviews" },
@@ -101,7 +101,7 @@ export const cadProjects = [
       {
         label: "Interceptor V2",
         title: "Haylon Technologies Interceptor Drone, V2",
-        description: "Haylon builds hybrid battery systems for defense and electric aerospace, and partnered with NOBE on a small interceptor drone. As project manager of six developers, I set the 12-week roadmap, wrote every deliverable and rubric, and reviewed all CAD and code. By December the V2 airframe was wired, armed in Betaflight and spinning all four motors, and the team presented its results to Haylon on December 13.",
+        description: "Haylon builds hybrid battery systems for defense and electric aerospace, and partnered with NOBE on a small interceptor drone. As project manager of six developers, I set the 12-week roadmap, wrote every deliverable and rubric, and reviewed all CAD and code. The team presented its results to Haylon on December 13, and on December 21 the wired V2 airframe flew its first stable hover under pilot control.",
         tags: ["Autodesk Fusion", "MATLAB", "3D Printing", "UAV", "Project Management"],
         glbFileUrl: "/glb/interceptor-final-mount.glb",
       },
@@ -122,7 +122,7 @@ export const cadProjects = [
       {
         label: "Camera",
         title: "Forward Camera Mount",
-        description: "A forward mount on the nose cap, first sized for the AKK BA3 FPV camera specified at kickoff. The team has since moved to an OV2640 module wired to the ESP32, which feeds the vision pipeline that detects the target, locates it, and solves the intercept path.",
+        description: "A forward mount on the nose cap, first sized for the AKK BA3 FPV camera specified at kickoff. The team has since moved to an OV2640 module on the ESP32 companion board, meant to give the vision pipeline its onboard view. The ESP32 is programmed and running; image capture through it is still being validated.",
         tags: ["OV2640", "ESP32", "Computer Vision", "FEA"],
         glbFileUrl: "/glb/camera-mount.glb",
       },
@@ -461,7 +461,7 @@ export const haylonFea = {
         { src: "/projects/fea/camera-displacement.png", alt: "Displacement plot of the camera mount with peak displacement at the protruding side face", caption: "Displacement. Peak 0.04 mm at the protruding side face." },
       ],
       verdict:
-        "The one part that failed the check. At 50.26 MPa it sits right at PLA's 50 MPa yield, because the impact lands on an unsupported face with only the screw holes reacting it. It has to be reinforced before flight.",
+        "The one part that failed the check. At 50.26 MPa it sits right at PLA's 50 MPa yield, because the impact lands on an unsupported face with only the screw holes reacting it. It has to be reinforced before high-speed impact testing. The airframe has since hovered, which says nothing about how it survives an impact.",
       improvements: [
         "Fillet all external edges (2 to 3 mm). The mount is currently fully square.",
         "Widen the contact face across the full side so impact spreads into more material.",
@@ -517,6 +517,16 @@ export type BuildEntryData = {
   photos: BuildPhoto[];
   video?: { src: string; poster: string; label: string; description: string; caption: string };
   problems?: { problem: string; happened: string; fix: string }[];
+  /** A headline result inside an entry, shown above its photos. id is a hash target. */
+  milestone?: {
+    id: string;
+    label: string;
+    title: string;
+    date: string;
+    body: string;
+    facts: { label: string; value: string }[];
+    photo: { src: string; alt: string; caption: string };
+  };
   changes?: { part: string; change: string }[];
   statusNote?: string;
 };
@@ -526,28 +536,45 @@ export const haylonBuildEntries: BuildEntryData[] = [
     id: "entry-4",
     entry: "Entry 4",
     date: "December 2026, in progress",
-    title: "Camera integration",
+    title: "ESP32 bring-up and camera integration",
     intro:
-      "The last hardware step is the onboard camera. The team replaced the analog AKK BA3 specified at kickoff with an OV2640 module wired straight to the ESP32 companion board, which feeds the vision pipeline. A jumper harness covers the data lines, clock, sync, control and power, so the pinout can be proven on the bench before the module goes into the nose cap. Results follow in the next revision of the paper.",
+      "With the airframe flying, the remaining hardware task is the onboard camera. The team replaced the analog AKK BA3 specified at kickoff with an OV2640 module on the ESP32-WROOM-32 companion board. The ESP32 itself now programs and runs. The camera has not produced a validated image yet: the harness pinout and the board's clock and supply needs are checked before power goes on, and capture and tracking results will be reported separately.",
     workCompleted: [
-      "Wired a bench harness from the OV2640 module to the ESP32-WROOM-32.",
-      "Validating the camera pinout on the bench before mounting the module in the nose cap.",
+      "December 22: connected the ESP32 over USB through its CP2102 interface, installed the Espressif Arduino package, and compiled and uploaded a test program that prints a diagnostic line every second at 115200 baud, confirmed in the Serial Monitor.",
+      "Laid out the jumper harness from the OV2640 module to the ESP32. Its pinout, clock and supply are still being verified, so the camera's image path is not yet proven.",
     ],
     photos: [
       {
         src: "/projects/build/e4-esp32-camera-harness.jpg",
         alt: "An ESP32 board on a wooden bench with a bundle of colored jumper wires running in an arc down to a small OV2640 camera module and lens",
-        caption: "Bench harness wiring the OV2640 camera module to the ESP32.",
+        caption: "The planned bench harness from the OV2640 camera module to the ESP32, before power is applied.",
       },
     ] as BuildPhoto[],
   },
   {
     id: "entry-3",
     entry: "Entry 3",
-    date: "December 2026",
-    title: "Receiver, Betaflight, and a motor that would not spin",
+    date: "December 2026, first hover December 21",
+    title: "Receiver, Betaflight, and a first hover",
     intro:
-      "Entry 3 took the wired airframe from Entry 2 to a drone that arms and spins all four motors under Betaflight. The session ran along three threads: the FlySky FS-iA6B receiver went in and was verified, the flight controller was configured from a fresh Betaflight install, and a stuttering motor was traced to deformed stator windings and repaired.",
+      "Entry 3 took the wired airframe from Entry 2 to a drone that arms, spins all four motors under Betaflight, and holds a stable hover. The work ran along three threads: the FlySky FS-iA6B receiver went in and was verified, the flight controller was configured from a fresh Betaflight install, and a stuttering motor was traced to deformed stator windings and repaired. On December 21 the assembled airframe lifted off under pilot control.",
+    milestone: {
+      id: "first-hover",
+      label: "Milestone",
+      title: "First stable hover",
+      date: "December 21, 2026",
+      body: "The fully assembled V2 airframe held its first stable hover under pilot control. Getting there took one more round of troubleshooting: controller alignment, motor mapping, propeller and motor mounting checks, transmitter centering, and an accelerometer calibration.",
+      facts: [
+        { label: "Control", value: "Pilot, by radio" },
+        { label: "Throttle", value: "About 50%, pilot estimate, not logged" },
+        { label: "Not yet shown", value: "The wider flight envelope and autonomous flight" },
+      ],
+      photo: {
+        src: "/projects/build/e3-first-hover.jpg",
+        alt: "The black and red interceptor hovering in mid-air in a room, fuselage upright, with its four red-capped motor nacelles and spinning propellers below the winglet arms",
+        caption: "The V2 interceptor in its first stable hover, December 21.",
+      },
+    },
     workCompleted: [
       "Bundled and taped the loose motor and power leads so the receiver and its two antennas fit inside the fuselage.",
       "Bench-tested the receiver on three AA cells (about 4.5 V, inside its 4.0 to 8.4 V range), confirmed the pinout with jumper wires, then soldered the i-BUS signal to the R6 pad on UART6.",
@@ -836,33 +863,33 @@ export const haylonReviews: { id: string; name: string; date: string; summary: s
 ];
 
 // The current main project's paper, shown as a page stack in the story act.
-// Source: NOBE_X_Haylon_Technologies__Project_Paper, working draft, Dec 2026.
+// Source: NOBE_X_Haylon_Technologies__Project_Paper, working draft, Dec 23 2026.
 // Page images are rendered from the PDF at 110 dpi (pdftoppm), 935 x 1210.
 export type PaperPage = { src: string; page: number; label: string; alt: string };
 
 export const currentPaper = {
   title: "NOBE X Haylon Technologies: UAV Interceptor Project Paper",
-  status: "Working draft, December 2026",
-  pageCount: 31,
+  status: "Working draft, December 23, 2026",
+  pageCount: 32,
   pdfUrl: "/papers/haylon-interceptor-paper.pdf",
   pages: [
     {
-      src: "/papers/paper-dec-p1.jpg",
+      src: "/papers/paper-dec23-p1.jpg",
       page: 1,
       label: "Abstract",
-      alt: "Page 1 of the project paper: the title, author list, and abstract summarising the interceptor's design, three build sessions, five FEA studies, and the two reviews with Haylon",
+      alt: "Page 1 of the project paper: the title, author list, and abstract covering the interceptor's design, fabrication, first hover on December 21, and five FEA studies",
     },
     {
-      src: "/papers/paper-dec-p11.jpg",
-      page: 11,
-      label: "Final design",
-      alt: "Page 11 of the project paper: a render of the final version 2 interceptor and the slide summarising its four key design changes",
+      src: "/papers/paper-dec23-p22.jpg",
+      page: 22,
+      label: "First hover",
+      alt: "Page 22 of the project paper: photos of the electronics being packed into the fuselage and the interceptor in its first hover, with the initial hover validation and ESP32 bench check sections",
     },
     {
-      src: "/papers/paper-dec-p28.jpg",
-      page: 28,
+      src: "/papers/paper-dec23-p29.jpg",
+      page: 29,
       label: "Camera mount FEA",
-      alt: "Page 28 of the project paper: the camera mount stress analysis under a 35 meter per second impact, with stress and displacement plots and the failed safety factor",
+      alt: "Page 29 of the project paper: the camera mount stress analysis under a 35 meter per second impact, with stress and displacement plots and the failed safety factor",
     },
   ] as PaperPage[],
 };

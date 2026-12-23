@@ -1,4 +1,4 @@
-import { simulationProjects, haylonBuildEntries, softwareProjects } from "./portfolio";
+import { simulationProjects, haylonBuildEntries, softwareProjects, currentPaper } from "./portfolio";
 
 // ─── Story act ─────────────────────────────────────────────────────────────
 // The scroll narrative that opens the home page, before the browsable sections.
@@ -86,6 +86,7 @@ export type StoryBeat = {
 
 const feaCampaign = simulationProjects.find((p) => p.id === 4)!;
 const entryTwo = haylonBuildEntries.find((e) => e.id === "entry-2")!;
+const firstHover = haylonBuildEntries.find((e) => e.milestone?.id === "first-hover")!.milestone!;
 // Counted, not restated, so the build beat cannot drift from the log.
 const buildPhotoCount = haylonBuildEntries.reduce((n, e) => n + e.photos.length, 0);
 const buildProblemCount = haylonBuildEntries.reduce((n, e) => n + (e.problems?.length ?? 0), 0);
@@ -109,12 +110,16 @@ const feaEvidence: EvidenceItem[] = feaCampaign.images.map((img) => ({
   page: true,
 }));
 
-const buildEvidence: EvidenceItem[] = entryTwo.photos.slice(0, 4).map((p) => ({
-  src: p.src,
-  alt: p.alt,
-  href: "/haylon-fea#entry-2",
-  page: true,
-}));
+// The first hover leads, then the build that got it there.
+const buildEvidence: EvidenceItem[] = [
+  { src: firstHover.photo.src, alt: firstHover.photo.alt, href: `/haylon-fea#${firstHover.id}`, page: true },
+  ...entryTwo.photos.slice(0, 3).map((p) => ({
+    src: p.src,
+    alt: p.alt,
+    href: "/haylon-fea#entry-2",
+    page: true,
+  })),
+];
 
 const softwareEvidence: EvidenceItem[] = (interceptSim.images ?? []).map((img) => ({
   src: img.src,
@@ -163,14 +168,14 @@ export const storyBeats: StoryBeat[] = [
     id: "story-build",
     kind: "beat",
     railLabel: "Build",
-    heading: "The interceptor, wired, armed and spinning",
-    body: "V2 came off the printer in November. By December it was wired, armed in Betaflight, and spinning all four motors after a stator repair.",
+    heading: "The interceptor flies",
+    body: "V2 came off the printer in November. It was wired, brought up in Betaflight after a stator repair, and on December 21 it held its first stable hover under pilot control.",
     metrics: [
       { value: String(haylonBuildEntries.length), label: "build entries logged" },
       { value: String(buildProblemCount), label: "problems found and fixed" },
       { value: String(buildPhotoCount), label: "build photos logged" },
     ],
-    link: { href: "/haylon-fea#entry-3", label: "Read the build log", page: true },
+    link: { href: "/haylon-fea#first-hover", label: "Read the build log", page: true },
     evidence: { items: buildEvidence, cols: 4, height: "h-[22vh] min-h-[160px]", fit: "cover" },
   },
   {
@@ -192,7 +197,7 @@ export const storyBeats: StoryBeat[] = [
     kind: "paper",
     railLabel: "Paper",
     heading: "The interceptor, written up",
-    body: "A 31-page working draft covering the design competition, three build sessions, both reviews with Haylon, and all five FEA studies.",
+    body: `A ${currentPaper.pageCount}-page working draft covering the design competition, the build through its first hover, both reviews with Haylon, and all five FEA studies.`,
   },
   {
     id: "story-handoff",

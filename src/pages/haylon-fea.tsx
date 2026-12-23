@@ -62,6 +62,58 @@ function BuildEntry({ entry, reveal }: { entry: BuildEntryData; reveal: Reveal }
         </ul>
       </motion.div>
 
+      {/* Milestone: the entry's headline result, on paper so it does not
+          merge into the graphite photo band below it. */}
+      {entry.milestone && (
+        <motion.section
+          {...reveal()}
+          id={entry.milestone.id}
+          aria-labelledby={`${entry.milestone.id}-heading`}
+          className="mb-20 scroll-mt-24"
+        >
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+            <figure className="lg:col-span-7">
+              <a
+                href={entry.milestone.photo.src}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="block relative overflow-hidden aspect-[4/3] group bg-graphite focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+              >
+                <img
+                  src={entry.milestone.photo.src}
+                  alt={entry.milestone.photo.alt}
+                  className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.02]"
+                />
+                <span className="sr-only"> (opens full size in a new tab)</span>
+              </a>
+              <figcaption className="text-[15px] leading-relaxed text-ink-2 mt-2">{entry.milestone.photo.caption}</figcaption>
+            </figure>
+            <div className="lg:col-span-5">
+              <p className="flex items-center gap-3 text-[17px] text-ink-2 mb-3">
+                <span aria-hidden="true" className="inline-block w-2.5 h-2.5 rounded-full bg-haylon" />
+                {entry.milestone.label}, {entry.milestone.date}
+              </p>
+              <h3
+                id={`${entry.milestone.id}-heading`}
+                className="text-ink leading-[1.05] mb-5"
+                style={{ fontSize: "clamp(2rem, 3.4vw, 2.75rem)", fontWeight: 300 }}
+              >
+                {entry.milestone.title}
+              </h3>
+              <p className="text-[18px] leading-relaxed text-ink-2 mb-8">{entry.milestone.body}</p>
+              <dl className="border-t border-rule">
+                {entry.milestone.facts.map((f) => (
+                  <div key={f.label} className="grid grid-cols-[8.5rem_1fr] gap-4 py-3 border-b border-rule">
+                    <dt className="text-[15px] text-ink-2">{f.label}</dt>
+                    <dd className="text-[17px] text-ink">{f.value}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+          </div>
+        </motion.section>
+      )}
+
       {/* Photos, and the clip when the entry has one */}
       {/* Photos run full bleed on a graphite band, like the FEA campaign on
           the home page: bench photos read better on the dark ground. */}
@@ -209,7 +261,7 @@ export default function HaylonFea() {
     document.title = "Interceptor Build and Analysis | Aarav Verma";
     const hash = window.location.hash.slice(1);
     // A build entry link lands on the build tab and scrolls to that entry.
-    if (haylonBuildEntries.some((e) => e.id === hash)) {
+    if (haylonBuildEntries.some((e) => e.id === hash || e.milestone?.id === hash)) {
       pendingScroll.current = hash;
       setScrollTick((n) => n + 1);
       setTab("build");
@@ -291,8 +343,9 @@ export default function HaylonFea() {
               carries the accent rule. */}
           <span aria-hidden="true" className="block w-16 h-px bg-haylon mb-8" />
           <p className="text-[19px] leading-relaxed text-ink-2 max-w-[60ch]">
-            The build log from printing, wiring and bringing up the airframe, the structural simulations that sized its
-            parts, and the two reviews where the team presented its progress to Haylon.
+            The build log from printing and wiring the airframe through its first stable hover on December 21, the
+            structural simulations that sized its parts, and the two reviews where the team presented its progress to
+            Haylon.
           </p>
         </motion.header>
 
