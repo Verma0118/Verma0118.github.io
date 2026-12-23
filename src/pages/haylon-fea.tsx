@@ -3,6 +3,7 @@ import { useLocation } from "wouter";
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowLeft, CheckCircle2, AlertTriangle, Clock, ChevronDown } from "lucide-react";
 import { PublicLayout } from "@/components/layout/public-layout";
+import { MilestoneMedia } from "@/components/ui/milestone-media";
 import { haylonFea, haylonBuildEntries, haylonReviews, type BuildEntryData, type FeaStatus } from "@/data/portfolio";
 
 // The icon and label carry the meaning; colour only reinforces it. Flag takes
@@ -72,22 +73,9 @@ function BuildEntry({ entry, reveal }: { entry: BuildEntryData; reveal: Reveal }
           className="mb-20 scroll-mt-24"
         >
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-            <figure className="lg:col-span-7">
-              <a
-                href={entry.milestone.photo.src}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="block relative overflow-hidden aspect-[4/3] group bg-graphite focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
-              >
-                <img
-                  src={entry.milestone.photo.src}
-                  alt={entry.milestone.photo.alt}
-                  className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.02]"
-                />
-                <span className="sr-only"> (opens full size in a new tab)</span>
-              </a>
-              <figcaption className="text-[15px] leading-relaxed text-ink-2 mt-2">{entry.milestone.photo.caption}</figcaption>
-            </figure>
+            <div className="lg:col-span-7">
+              <MilestoneMedia milestone={entry.milestone} />
+            </div>
             <div className="lg:col-span-5">
               <p className="flex items-center gap-3 text-[17px] text-ink-2 mb-3">
                 <span aria-hidden="true" className="inline-block w-2.5 h-2.5 rounded-full bg-haylon" />

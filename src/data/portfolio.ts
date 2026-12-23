@@ -526,6 +526,8 @@ export type BuildEntryData = {
     body: string;
     facts: { label: string; value: string }[];
     photo: { src: string; alt: string; caption: string };
+    /** Portrait clip, shown beside the photo. Silent, so description is required. */
+    video?: { src: string; poster: string; label: string; description: string };
   };
   changes?: { part: string; change: string }[];
   statusNote?: string;
@@ -573,6 +575,13 @@ export const haylonBuildEntries: BuildEntryData[] = [
         src: "/projects/build/e3-first-hover.jpg",
         alt: "The black and red interceptor hovering in mid-air in a room, fuselage upright, with its four red-capped motor nacelles and spinning propellers below the winglet arms",
         caption: "The V2 interceptor in its first stable hover, December 21.",
+      },
+      video: {
+        src: "/projects/build/e3-first-hover.mp4",
+        poster: "/projects/build/e3-first-hover-poster.jpg",
+        label: "The interceptor hovering under pilot control",
+        description:
+          "Silent clip, 8 seconds. The interceptor hangs in the air in front of a door, fuselage upright, holding position under pilot control with a slow drift side to side.",
       },
     },
     workCompleted: [

@@ -7,6 +7,7 @@ import { ModelViewerWrapper } from "@/components/ui/model-viewer-wrapper";
 import { ScrollFade } from "@/components/ui/scroll-fade";
 import { ImageTabs } from "@/components/ui/image-tabs";
 import { ProjectCarousel } from "@/components/ui/project-carousel";
+import { MilestoneMedia } from "@/components/ui/milestone-media";
 import { StoryGuide } from "@/components/story/story-guide";
 import { StoryBeatSection } from "@/components/story/story-beat";
 import { StoryRail } from "@/components/story/story-rail";
@@ -347,13 +348,8 @@ export default function Home() {
           {firstHover && (
             <ScrollFade className="mb-14 md:mb-16">
               <article aria-labelledby="first-hover-home" className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-                <div className="lg:col-span-7 relative aspect-[4/3] overflow-hidden bg-graphite-2">
-                  <img
-                    src={firstHover.photo.src}
-                    alt={firstHover.photo.alt}
-                    loading="lazy"
-                    className="absolute inset-0 w-full h-full object-cover"
-                  />
+                <div className="lg:col-span-7">
+                  <MilestoneMedia milestone={firstHover} onGraphite />
                 </div>
                 <div className="lg:col-span-5">
                   <p className="text-[15px] text-graphite-ink-2 mb-4">{firstHover.date}</p>
