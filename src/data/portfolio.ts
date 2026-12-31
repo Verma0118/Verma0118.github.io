@@ -7,7 +7,7 @@ export const personalInfo = {
   major: "Aerospace Engineering, CS Minor",
   bio: "Aerospace Engineering student at UIUC. I build hardware that flies and moves. Project Manager at NOBE leading interceptor technology development, and Build Team Engineer at UAV@Illinois building race-ready FPV drones.",
   skills: {
-    cadSimulation: ["NX Siemens", "SolidWorks", "Fusion", "CATIA V5", "ANSYS", "MATLAB", "Simulink"],
+    cadSimulation: ["NX Siemens", "SolidWorks", "Fusion", "CATIA V5", "KiCad", "ANSYS", "MATLAB", "Simulink"],
     software: ["Python", "TypeScript", "React", "C++", "Git", "ROS"],
     manufacturing: ["FDM 3D Printing", "CNC Machining", "Laser Cutting", "Sheet Metal Fabrication"],
   },
