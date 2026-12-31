@@ -218,6 +218,8 @@ export type BoardProject = {
   status: string;
   tags: string[];
   glbFileUrl: string;
+  /** Aim slightly below the board so it sits mid-frame while turning. */
+  cameraTarget?: string;
   modelAlt: string;
   schematicPdfUrl: string;
   images: { src: string; alt: string; label: string }[];
@@ -233,6 +235,7 @@ export const boardProjects: BoardProject[] = [
     status: "Design finished, and it passes KiCad's layout checks with no errors. Not yet built or tested.",
     tags: ["KiCad", "PCB Design", "STM32", "Avionics", "Freerouting"],
     glbFileUrl: "/glb/flight-computer-20261231.glb",
+    cameraTarget: "auto -0.0024m auto",
     modelAlt: "3D model of the flight computer board: a green circuit board with a square processor in the middle, USB-C on the left edge, six rows of output pins on the right, and three white plugs along the bottom",
     schematicPdfUrl: "/projects/boards/flight-computer-20261231-schematic.pdf",
     images: [

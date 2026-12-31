@@ -306,7 +306,7 @@ export default function Home() {
       </div>
       {/* ── END STORY ACT ── everything below is the browsable portfolio ── */}
 
-      {/* ── HARDWARE DESIGN ── the interceptor leads, the Canary drone follows */}
+      {/* ── HARDWARE DESIGN ── the interceptor leads, then circuit boards, then the Canary drone */}
       <section id="cad-projects" tabIndex={-1} aria-labelledby="cad-heading" className="py-28 md:py-36 outline-none border-t border-rule">
         <div className="container mx-auto px-6">
           <ScrollFade className="mb-16 md:mb-20 max-w-3xl">
@@ -384,6 +384,30 @@ export default function Home() {
           </div>
         </div>
 
+        {/* Circuit boards: header and title on the left, the 3D model large on
+            the right, then the write-up beside the drawings. */}
+        <section id="circuit-boards" aria-labelledby="boards-heading" className="container mx-auto px-6 mb-28 md:mb-36 scroll-mt-28">
+          <div className="space-y-24">
+            {boardProjects.map((board, idx) => (
+              <ScrollFade key={board.id}>
+                <BoardProject
+                  board={board}
+                  header={idx === 0 && (
+                    <div>
+                      <h3 id="boards-heading" className={`${sectionHeading} mb-5`} style={sectionHeadingSize}>
+                        Circuit boards
+                      </h3>
+                      <p className="text-[19px] leading-relaxed text-ink-2">
+                        Boards designed in KiCad. Turn the model, or step through its layout and schematics.
+                      </p>
+                    </div>
+                  )}
+                />
+              </ScrollFade>
+            ))}
+          </div>
+        </section>
+
         <div className="container mx-auto px-6">
 
           <ScrollFade className="mb-12 md:mb-14">
@@ -438,27 +462,6 @@ export default function Home() {
                     <p className="tag-run"><span className="sr-only">Tools: </span>{project.tags.join(", ")}</p>
                   </div>
                 </article>
-              </ScrollFade>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ── CIRCUIT BOARDS ── 3D model and drawings side by side, text beneath */}
-      <section id="circuit-boards" aria-labelledby="boards-heading" className="py-28 md:py-36 border-t border-rule">
-        <div className="container mx-auto px-6">
-          <ScrollFade className="mb-14 md:mb-16 max-w-3xl">
-            <h2 id="boards-heading" className={`${sectionHeading} mb-5`} style={sectionHeadingSize}>
-              Circuit boards
-            </h2>
-            <p className="text-[19px] leading-relaxed text-ink-2 max-w-[52ch]">
-              Boards designed in KiCad. Turn the model, or step through its layout and schematics.
-            </p>
-          </ScrollFade>
-          <div className="space-y-24">
-            {boardProjects.map((board) => (
-              <ScrollFade key={board.id}>
-                <BoardProject board={board} />
               </ScrollFade>
             ))}
           </div>
