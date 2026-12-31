@@ -205,6 +205,47 @@ export const haylonArchive = {
   ],
 };
 
+// Circuit boards designed in KiCad, newest first. Files and numbers come from
+// the board's export pack (KiCad-Learning/<project>/portfolio/manifest.json,
+// made by KiCad-Learning/_tools/export_portfolio.py). Say plainly whether a
+// board has been built.
+export type BoardProject = {
+  id: string;
+  title: string;
+  context: string;
+  dateRange: string;
+  description: string;
+  status: string;
+  tags: string[];
+  glbFileUrl: string;
+  modelAlt: string;
+  schematicPdfUrl: string;
+  images: { src: string; alt: string; label: string }[];
+};
+
+export const boardProjects: BoardProject[] = [
+  {
+    id: "flight-computer",
+    title: "Flight Computer for a Self-Landing Drone or Rocket",
+    context: "Personal project",
+    dateRange: "December 2026",
+    description: "A four-layer board, 55 by 64 mm, designed to work in either vehicle. An STM32F405 reads a BMI088 motion sensor and a BMP280 barometer, logs to flash memory, and sends six signals to motor controllers or servos. It has ports for GPS, LIDAR and a radio, and runs from a battery of up to six cells or from USB-C. The schematic was drawn in KiCad, the parts placed with a script, and the traces routed with Freerouting.",
+    status: "Design finished, and it passes KiCad's layout checks with no errors. Not yet built or tested.",
+    tags: ["KiCad", "PCB Design", "STM32", "Avionics", "Freerouting"],
+    glbFileUrl: "/glb/flight-computer-20261231.glb",
+    modelAlt: "3D model of the flight computer board: a green circuit board with a square processor in the middle, USB-C on the left edge, six rows of output pins on the right, and three white plugs along the bottom",
+    schematicPdfUrl: "/projects/boards/flight-computer-20261231-schematic.pdf",
+    images: [
+      { label: "Top view", src: "/projects/boards/flight-computer-20261231-top.webp", alt: "Top view of the board. The processor sits in the middle, power parts at upper right, USB-C on the left edge, and GPS, LIDAR and radio plugs along the bottom." },
+      { label: "Copper layout", src: "/projects/boards/flight-computer-20261231-layout.webp", alt: "Copper layout with front traces in red and back traces in blue. A wide strip on the right carries servo power past the six outputs." },
+      { label: "Power", src: "/projects/boards/flight-computer-20261231-sch-power.webp", alt: "Power schematic: battery and USB-C each pass through a diode into a 5 volt converter, which feeds a 3.3 volt regulator." },
+      { label: "Processor", src: "/projects/boards/flight-computer-20261231-sch-mcu.webp", alt: "Processor schematic: the STM32F405 with its crystal, boot and reset buttons, status light, radio plug and debug header." },
+      { label: "Sensors", src: "/projects/boards/flight-computer-20261231-sch-sensors.webp", alt: "Sensor schematic: the BMI088 motion sensor, BMP280 barometer and W25Q128 flash memory." },
+      { label: "Outputs", src: "/projects/boards/flight-computer-20261231-sch-outputs.webp", alt: "Output schematic: six three-pin outputs sharing one servo power input, plus the GPS and LIDAR plugs." },
+    ],
+  },
+];
+
 // Software projects. githubUrl null means no link is shown
 export const softwareProjects = [
   {

@@ -1,4 +1,4 @@
-import { personalInfo, cadProjects, softwareProjects, simulationProjects, haylonArchive, haylonBuildEntries } from "@/data/portfolio";
+import { personalInfo, cadProjects, softwareProjects, simulationProjects, haylonArchive, haylonBuildEntries, boardProjects } from "@/data/portfolio";
 
 // The interceptor's headline result, shown on its band under the main card.
 const firstHover = haylonBuildEntries.find((e) => e.milestone?.id === "first-hover")?.milestone;
@@ -7,6 +7,7 @@ import { ModelViewerWrapper } from "@/components/ui/model-viewer-wrapper";
 import { ScrollFade } from "@/components/ui/scroll-fade";
 import { ImageTabs } from "@/components/ui/image-tabs";
 import { ProjectCarousel } from "@/components/ui/project-carousel";
+import { BoardProject } from "@/components/ui/board-project";
 import { MilestoneMedia } from "@/components/ui/milestone-media";
 import { StoryGuide } from "@/components/story/story-guide";
 import { StoryBeatSection } from "@/components/story/story-beat";
@@ -437,6 +438,27 @@ export default function Home() {
                     <p className="tag-run"><span className="sr-only">Tools: </span>{project.tags.join(", ")}</p>
                   </div>
                 </article>
+              </ScrollFade>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ── CIRCUIT BOARDS ── 3D model and drawings side by side, text beneath */}
+      <section id="circuit-boards" aria-labelledby="boards-heading" className="py-28 md:py-36 border-t border-rule">
+        <div className="container mx-auto px-6">
+          <ScrollFade className="mb-14 md:mb-16 max-w-3xl">
+            <h2 id="boards-heading" className={`${sectionHeading} mb-5`} style={sectionHeadingSize}>
+              Circuit boards
+            </h2>
+            <p className="text-[19px] leading-relaxed text-ink-2 max-w-[52ch]">
+              Boards designed in KiCad. Turn the model, or step through its layout and schematics.
+            </p>
+          </ScrollFade>
+          <div className="space-y-24">
+            {boardProjects.map((board) => (
+              <ScrollFade key={board.id}>
+                <BoardProject board={board} />
               </ScrollFade>
             ))}
           </div>

@@ -12,6 +12,8 @@ interface ModelViewerProps {
   src?: string | null;
   alt: string;
   className?: string;
+  /** Starting view, for flat models that would otherwise open edge-on. */
+  cameraOrbit?: string;
 }
 
 /**
@@ -24,7 +26,7 @@ interface ModelViewerProps {
  */
 const ROOT_MARGIN = "600px 0px";
 
-export function ModelViewerWrapper({ src, alt, className = "" }: ModelViewerProps) {
+export function ModelViewerWrapper({ src, alt, className = "", cameraOrbit }: ModelViewerProps) {
   const [status, setStatus] = useState<"loading" | "loaded" | "error">("loading");
   const [near, setNear] = useState(false);
   const hostRef = useRef<HTMLDivElement>(null);
@@ -96,6 +98,7 @@ export function ModelViewerWrapper({ src, alt, className = "" }: ModelViewerProp
           src={src}
           alt={alt}
           camera-controls
+          {...(cameraOrbit ? { "camera-orbit": cameraOrbit } : {})}
           auto-rotate
           rotation-per-second="12deg"
           interaction-prompt="none"
